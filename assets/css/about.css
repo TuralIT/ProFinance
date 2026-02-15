@@ -1,0 +1,366 @@
+/* ========================================================================
+   ProFinance Solutions — ABOUT PAGE CSS
+   Story Section, Values GSAP Scroll, Comparison Table, Team Cards
+   ======================================================================== */
+
+/* ========================================================================
+   ABOUT CONTENT
+   ======================================================================== */
+.about-content-section {
+  padding: 100px 0;
+  background: var(--light);
+}
+
+.about-content-section .about-text {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #555;
+}
+
+/* ========================================================================
+   VALUES SCROLL SECTION — GSAP Pinned
+   ======================================================================== */
+.values-scroll-section {
+  position: relative;
+  background: var(--primary-dark);
+  overflow: hidden;
+}
+
+.values-scroll-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.values-left {
+  position: sticky;
+  top: 0;
+  width: 45%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 60px 60px 0;
+}
+
+.values-left .values-counter {
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.values-left .values-progress-track {
+  width: 40px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.values-left .values-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 25%;
+  background: var(--accent);
+  transition: width 0.5s ease;
+}
+
+.values-title-container {
+  position: relative;
+  height: 80px;
+  overflow: hidden;
+}
+
+.values-title {
+  font-family: var(--ff-heading);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  color: var(--white);
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  white-space: nowrap;
+}
+
+.values-title.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.values-left .values-description {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+  margin-top: 16px;
+  max-width: 380px;
+}
+
+.values-right {
+  width: 55%;
+  padding: 0 0 0 60px;
+}
+
+.value-panel {
+  position: sticky;
+  top: 10vh;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 0;
+  z-index: 1;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+/* Progressive sticky offset — each card is 2vh lower than previous */
+.value-panel[data-value="1"] { top: 12vh; z-index: 2; }
+.value-panel[data-value="2"] { top: 14vh; z-index: 3; }
+.value-panel[data-value="3"] { top: 16vh; z-index: 4; }
+
+.value-panel-inner {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 50px 44px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.value-panel-inner:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.value-panel-inner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+}
+
+.value-panel .panel-icon {
+  font-size: 2.8rem;
+  color: var(--accent);
+  margin-bottom: 24px;
+  opacity: 0.7;
+}
+
+.value-panel h3 {
+  font-family: var(--ff-heading);
+  color: var(--white);
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.value-panel p {
+  color: rgba(255,255,255,0.6);
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-bottom: 0;
+}
+
+.value-panel .panel-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.value-panel .stat-item h4 {
+  font-family: var(--ff-heading);
+  color: var(--accent);
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.value-panel .stat-item span {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ========================================================================
+   COMPARISON TABLE
+   ======================================================================== */
+.comparison-section { padding: 100px 0; }
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comparison-table thead th {
+  font-family: var(--ff-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 20px 24px;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  text-align: left;
+}
+
+.comparison-table thead th:first-child {
+  background: var(--light);
+  color: var(--dark);
+}
+
+.comparison-table tbody td {
+  padding: 16px 24px;
+  font-size: 0.92rem;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  vertical-align: top;
+  transition: background 0.2s;
+}
+
+.comparison-table tbody tr:hover td {
+  background-color: rgba(27,70,54,0.03);
+}
+
+.comparison-table tbody tr:nth-child(even) { background-color: var(--light); }
+
+.comparison-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--dark);
+  width: 25%;
+}
+
+/* ========================================================================
+   TEAM SECTION
+   ======================================================================== */
+.team-section {
+  padding: 100px 0;
+  background: var(--white);
+}
+
+.team-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--light);
+  transition: all var(--transition);
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.team-card .team-photo {
+  width: 100%;
+  height: 320px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.team-card .team-photo .initials {
+  font-family: var(--ff-heading);
+  font-size: 3rem;
+  color: rgba(255,255,255,0.15);
+  font-weight: 700;
+}
+
+.team-card .team-photo .team-social-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--transition);
+}
+
+.team-card:hover .team-social-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.team-social-overlay a {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.team-social-overlay a:hover { background: var(--accent); }
+.team-social-overlay a i { font-size: 0.95rem; color: var(--white); }
+
+.team-card .team-info {
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.team-card .team-info h4 {
+  font-family: var(--ff-heading);
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.team-card .team-info span {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ========================================================================
+   ABOUT RESPONSIVE
+   ======================================================================== */
+@media (max-width: 991px) {
+  .values-scroll-wrapper { flex-direction: column; }
+
+  .values-left {
+    width: 100%;
+    position: relative;
+    height: auto;
+    min-height: auto;
+    padding: 60px 20px 30px;
+    text-align: center;
+  }
+
+  .values-left .values-description { max-width: 100%; margin: 16px auto 0; }
+  .values-title-container { height: auto; }
+  .values-title { position: relative; }
+
+  .values-right {
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .value-panel { min-height: auto; padding: 30px 0; }
+}
+
+@media (max-width: 576px) {
+  .comparison-table { font-size: 0.82rem; }
+  .comparison-table thead th,
+  .comparison-table tbody td { padding: 12px 14px; }
+
+  .team-card .team-photo { height: 260px; }
+}

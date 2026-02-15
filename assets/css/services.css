@@ -1,0 +1,78 @@
+/* ========================================================================
+   ProFinance Solutions — SERVICES PAGE CSS
+   Service Detail Accordion, Page-specific intro
+   ======================================================================== */
+
+/* ========================================================================
+   SERVICES DETAIL ACCORDION
+   ======================================================================== */
+.services-detail-section { padding: 100px 0; }
+
+.accordion-custom .accordion-item {
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 0 !important;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.accordion-custom .accordion-item:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.accordion-custom .accordion-button {
+  font-family: var(--ff-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark);
+  background: var(--white);
+  padding: 22px 28px;
+  border-radius: 0 !important;
+  box-shadow: none;
+  border-left: 3px solid transparent;
+  transition: all var(--transition);
+}
+
+.accordion-custom .accordion-button:not(.collapsed) {
+  color: var(--primary);
+  background: var(--white);
+  border-left-color: var(--accent);
+  box-shadow: none;
+}
+
+.accordion-custom .accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231B4636'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  transition: transform var(--transition);
+}
+
+.accordion-custom .accordion-body {
+  padding: 20px 28px 28px;
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.8;
+}
+
+.accordion-custom .accordion-body ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.accordion-custom .accordion-body ul li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.accordion-custom .accordion-body ul li:hover {
+  color: var(--primary);
+}
+
+.accordion-custom .accordion-body ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 8px;
+  height: 1.5px;
+  background: var(--accent);
+}
