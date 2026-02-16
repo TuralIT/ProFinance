@@ -59,6 +59,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let dotX = 0, dotY = 0;
     let ringX = 0, ringY = 0;
 
+    document.body.classList.add('has-custom-cursor');
+
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;

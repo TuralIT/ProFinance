@@ -1,78 +1,212 @@
 /* ========================================================================
-   ProFinance Solutions — SERVICES PAGE CSS
-   Service Detail Accordion, Page-specific intro
+   SERVICES PAGE CSS
    ======================================================================== */
 
-/* ========================================================================
-   SERVICES DETAIL ACCORDION
-   ======================================================================== */
-.services-detail-section { padding: 100px 0; }
-
-.accordion-custom .accordion-item {
-  border: 1px solid rgba(0,0,0,0.06);
-  border-radius: 0 !important;
-  margin-bottom: 12px;
-  overflow: hidden;
-  transition: all var(--transition);
+.services-wrapper {
+  padding: 100px 0 140px;
+  position: relative;
 }
 
-.accordion-custom .accordion-item:hover {
-  box-shadow: var(--shadow-sm);
+/* ---------- Sticky Sidebar Navigation ---------- */
+.services-sidebar {
+  position: sticky;
+  top: 120px; /* Below navbar */
+  padding-left: 40px;
+  border-left: 1px solid rgba(0,0,0,0.08);
 }
 
-.accordion-custom .accordion-button {
+.sidebar-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-link {
+  display: block;
   font-family: var(--ff-heading);
   font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--dark);
-  background: var(--white);
-  padding: 22px 28px;
-  border-radius: 0 !important;
-  box-shadow: none;
-  border-left: 3px solid transparent;
-  transition: all var(--transition);
-}
-
-.accordion-custom .accordion-button:not(.collapsed) {
-  color: var(--primary);
-  background: var(--white);
-  border-left-color: var(--accent);
-  box-shadow: none;
-}
-
-.accordion-custom .accordion-button::after {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231B4636'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
-  transition: transform var(--transition);
-}
-
-.accordion-custom .accordion-body {
-  padding: 20px 28px 28px;
-  font-size: 0.95rem;
-  color: #666;
-  line-height: 1.8;
-}
-
-.accordion-custom .accordion-body ul {
-  padding-left: 0;
-  list-style: none;
-}
-
-.accordion-custom .accordion-body ul li {
-  padding: 6px 0 6px 20px;
+  font-weight: 500;
+  color: #999;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
   position: relative;
-  transition: color 0.2s;
 }
 
-.accordion-custom .accordion-body ul li:hover {
+.sidebar-link:hover {
   color: var(--primary);
+  transform: translateX(5px);
 }
 
-.accordion-custom .accordion-body ul li::before {
+.sidebar-link.active {
+  color: var(--primary);
+  font-weight: 700;
+  transform: translateX(10px);
+}
+
+.sidebar-link.active::before {
   content: '';
   position: absolute;
+  left: -45px; /* Aligns with border */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 24px;
+  background-color: var(--accent);
+}
+
+/* ---------- Service Content Blocks ---------- */
+.service-block {
+  margin-bottom: 120px;
+  scroll-margin-top: 140px; /* Offset for sticky nav/header */
+}
+
+/* Last block needs less margin but enough space to scroll to it */
+.service-block:last-child {
+  margin-bottom: 0;
+  min-height: 60vh;
+}
+
+.service-title {
+  font-family: var(--ff-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.service-title i {
+  color: var(--accent);
+  font-size: 2rem;
+}
+
+.service-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 30px;
+  max-width: 90%;
+}
+
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.service-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+.service-list li::before {
+  content: '✦';
+  position: absolute;
   left: 0;
-  top: 14px;
-  width: 8px;
-  height: 1.5px;
-  background: var(--accent);
+  top: 1px;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .services-wrapper .row {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Critical Fix: Remove column constraints so sticky works against the full row */
+  .services-wrapper .col-lg-4, 
+  .services-wrapper .col-lg-7,
+  .services-wrapper .col-lg-4.offset-lg-1 {
+    display: contents;
+  }
+  
+  /* Sidebar becomes a Sticky Tab Bar */
+  .services-sidebar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 70px; /* Matches navbar height roughly */
+    z-index: 900;
+    order: -1; /* Ensures it stays at top */
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    border-left: none;
+    padding: 12px 0;
+    margin-bottom: 40px;
+    
+    /* Full width breakout */
+    width: 100vw;
+    margin-left: -50vw;
+    left: 50%;
+    right: 50%;
+  }
+
+  /* Center the container of links */
+  .services-sidebar nav {
+    width: 100%;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 24px;
+    padding: 0 24px 4px;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  
+  .sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-link {
+    font-size: 0.9rem;
+    color: #666;
+    padding-bottom: 8px;
+    border-bottom: 2px solid transparent;
+    opacity: 0.8;
+  }
+
+  .sidebar-link.active {
+    opacity: 1;
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom: 2px solid var(--accent);
+    transform: none;
+  }
+  
+  .sidebar-link.active::before {
+    display: none;
+  }
+  
+  .sidebar-link:hover {
+    transform: none;
+  }
+
+  .service-block {
+    scroll-margin-top: 140px;
+    margin-bottom: 80px;
+    width: 100%; /* Explicit width since column constraint is gone */
+    padding: 0 15px; /* Add gutter back since col is gone */
+  }
+
+  .service-title {
+    font-size: 1.75rem;
+  }
 }

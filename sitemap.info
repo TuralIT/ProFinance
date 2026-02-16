@@ -1,0 +1,71 @@
+Home [money]
+├── Services [money]
+│   ├── Audit Services [money]
+│   │   ├── Financial Statement Audit
+│   │   ├── Compliance & Regulatory Audit
+│   │   └── Special Purpose Audits
+│   ├── Accounting & Bookkeeping [money]
+│   ├── Tax Advisory & Compliance [money]
+│   ├── CFO & Financial Consulting [money]
+│   ├── Payroll & HR Services [money]
+│   └── Legal & Corporate Services [money]
+├── Industries [money/seo]
+│   ├── Energy [seo]
+│   ├── Retail & Consumer [seo]
+│   ├── Manufacturing [seo]
+│   ├── Logistics & Transport [seo]
+│   ├── Construction & Real Estate [seo]
+│   └── Banking & Finance [seo]
+├── About [trust]
+│   ├── Company [trust]
+│   ├── Team [trust]
+│   ├── Careers [seo]
+│   └── Certifications & Partners [trust]
+├── Case Studies/Client Stories [trust/seo]
+├── Insights / Blog [seo]
+│   ├── Audit Articles [seo]
+│   ├── Tax & Legal Articles [seo]
+│   ├── CFO & Business Consulting [seo]
+│   └── Industry Insights [seo]
+├── Resources [seo]
+│   ├── Guides & eBooks [seo]
+│   ├── FAQs [seo]
+│   ├── Calculators & Tools [seo]
+│   └── Glossary [seo]
+├── Contact [money]
+├── Client Portal/Login [money]
+└── Legal / Compliance [trust]
+    ├── Privacy Policy
+    ├── Terms of Service
+    ├── Cookie Policy
+    └── Disclaimer
+
+Legend: 
+[money] – conversion pages (drive leads), 
+[trust] – credibility pages, 
+[seo] – content pages aimed at organic search.
+
+Home
+├── About
+│   ├── Company Overview
+│   ├── Experience & Expertise
+│   ├── Our Team
+│   ├── Our Clients
+│   ├── Our Advantages & Values
+│   └── Partners
+├── Services
+│   ├── Diagnostics & Restoration of Accounting
+│   ├── Accounting Consulting
+│   ├── Tax Consulting
+│   ├── Financial / Management Consulting
+│   ├── Operational & Digital Consulting
+│   ├── HR & Personnel Consulting
+│   ├── Management & Training Consulting
+│   └── Audit Services
+├── Insights / Resources
+│   ├── Articles & Blog
+│   ├── Guides & Whitepapers
+│   ├── FAQ / Reference Info
+│   └── Glossary (e.g., definitions of dashboard, ERP, CRM)
+├── Careers
+└── Contact / Request Consultation
